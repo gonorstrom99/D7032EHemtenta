@@ -11,12 +11,16 @@ public class ShuffleCards implements StepInterface {
     ArrayList<String> greenApples;
     @Override
     public void execute(GameContext ctx, GameIO io) {
-        //shuffles the cards.
-        redApples = ctx.getRedApples();
-        greenApples = ctx.getGreenApples();
-        Collections.shuffle(redApples);
-        Collections.shuffle(greenApples);
-        ctx.setRedApples(redApples);
-        ctx.setGreenApples(greenApples);
+        try {
+            // Shuffles the cards.
+            redApples = ctx.getRedApples();
+            greenApples = ctx.getGreenApples();
+            Collections.shuffle(redApples);
+            Collections.shuffle(greenApples);
+            ctx.setRedApples(redApples);
+            ctx.setGreenApples(greenApples);
+        } catch (Exception e) {
+            throw new RuntimeException("Error occurred while shuffling cards in ShuffleCards.execute()", e);
+        }
     }
 }

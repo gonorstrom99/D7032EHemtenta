@@ -1,11 +1,11 @@
 package phases;
 
 import core.GameContext;
-import core.phaseInterfaces.LoopPhase;
+import core.StepInterface;
 import network.GameIO;
 import steps.gameloop.normalsteps.*;
 
-public class NormalGameLoop implements LoopPhase {
+public class NormalGameLoop implements StepInterface {
     private final ChooseGreenApple chooseGreenApple = new ChooseGreenApple();
     private final PlayApple playApple = new PlayApple();
     private final JudgingByJudge judgingByJudge = new JudgingByJudge();

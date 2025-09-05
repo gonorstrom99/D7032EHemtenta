@@ -1,9 +1,9 @@
 package core;
 
 import java.util.ArrayList;
-import java.util.List;
+// import java.util.List;
 
-import network.GameIO;
+// import network.GameIO;
 
 
 // class PlayedApple {
@@ -113,10 +113,10 @@ public class GameContext {
     public void setChosenGreenApple(String chosenGreenApple) {
         this.chosenGreenApple = chosenGreenApple;
     }
-    public void getWinnerCard(String winnerCard) {
+    public void setWinnerCard(String winnerCard) {
         this.winnerCard = winnerCard;
     }
-    public String setWinnerCard() {
+    public String getWinnerCard() {
         return winnerCard;
     }
 

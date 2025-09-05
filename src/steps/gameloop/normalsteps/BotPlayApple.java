@@ -6,16 +6,16 @@ import core.GameContext;
 import core.PlayedCard;
 import core.StepInterface;  
 import network.GameIO;
+
 public class BotPlayApple implements StepInterface {
     @Override
     public void execute(GameContext ctx, GameIO io) {
-        for (int i = 0; i < ctx.getAmountOfPlayers(); i++) {
-            try {
-                if (!ctx.getPlayerInfos().get(i).isJudge()&&ctx.getPlayerInfos().get(i).getIsBot()) {
-                    
+        try {
+            for (int i = 0; i < ctx.getAmountOfPlayers(); i++) {
+                if (!ctx.getPlayerInfos().get(i).isJudge() && ctx.getPlayerInfos().get(i).getIsBot()) {
                     String chosenApple = ctx.getPlayerInfos().get(i).getHand().get(0);
 
-                    // Create a PlayedApple instance with the chosen apple
+                    // Create a PlayedCard instance with the chosen apple
                     PlayedCard playedApple = new PlayedCard(i, chosenApple);
                     ArrayList<PlayedCard> playedApples = ctx.getPlayedApples();
                     playedApples.add(playedApple);
@@ -25,10 +25,9 @@ public class BotPlayApple implements StepInterface {
                     hand.remove(0);
                     ctx.getPlayerInfos().get(i).setHand(hand);
                 }
-            }catch (Exception e) {
-                System.out.println("Error receiving response for play: " + e.getMessage());
             }
-
+        } catch (Exception e) {
+            throw new RuntimeException("Error occurred while bot playing apple in BotPlayApple.execute()", e);
         }
     }
 }

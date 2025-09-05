@@ -1,11 +1,10 @@
 package phases;
 
 import core.GameContext;
-import core.phaseInterfaces.SetupPhase;
-import network.GameIO;
+import core.StepInterface;import network.GameIO;
 import steps.setup.normalsteps.*;
 
-public class NormalSetup implements SetupPhase {
+public class NormalSetup implements StepInterface {
     private final SetupWinCondition setupWinCondition = new SetupWinCondition();
     private final SetupPlayers setupPlayers = new SetupPlayers();
     private final ReadCardDecks readCardDecks = new ReadCardDecks();
